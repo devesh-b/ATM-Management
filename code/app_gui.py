@@ -1,3 +1,4 @@
+import os
 import mysql.connector as sql
 from Detector import main_app
 from gui import sub_app
@@ -18,7 +19,7 @@ class MainUI(tk.Tk):
         tk.Tk.__init__(self, *args, **kwargs)
         a=sql.connect( host="localhost",
                        user="root",
-                       password="YOUR_PASSWORD",
+                       password=os.environ["ATM_DB_PASSWORD"],
                        database='ATM'
                       )
         sql_select_Query = "SELECT * FROM cust_details"
@@ -120,7 +121,7 @@ class PageOne(tk.Frame):
  
         a=sql.connect( host="localhost",
                        user="root",
-                       password="YOUR_PASSWORD",
+                       password=os.environ["ATM_DB_PASSWORD"],
                        database='ATM'
                       )
         
