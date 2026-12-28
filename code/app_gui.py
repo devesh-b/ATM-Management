@@ -127,7 +127,7 @@ class PageOne(tk.Frame):
         
         mycursor = a.cursor()
         
-        sq = "INSERT INTO ATM (acct_no,name,amt_savings,amt_checkings) VALUES (%s, %s, %s, %s)"
+        sq = "INSERT INTO cust_details (acct_no,name,amt_savings,amt_checkings) VALUES (%s, %s, %s, %s)"
         val = (ids,name,amount,amount)
         mycursor.execute(sq, val)
         a.commit()
